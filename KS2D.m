@@ -86,8 +86,12 @@ for it=1:max_it
         nu=ks_positive_step(u,nu,theta);
         err=norm(nu(:)-u(:),'inf');
         u=nu;
-        if (err<tol)||(itGS>maxGS)
-            % fprintf('it=%d, err=%1.3e\n',itGS,err)
+        if err<tol
+            break;
+        elseif itGS>=maxGS
+            warning('KS2D:IterationLimit', ...
+                'Step %d did not converge in %d iterations (change %.3e, tolerance %.3e).', ...
+                it,itGS,err,tol);
             break;
         end
     end
